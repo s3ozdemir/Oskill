@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bxqqjq0neeij4"]
+
+[node name="TextPanel" type="PanelContainer" unique_id=1811724568]
+offset_right = 602.0
+offset_bottom = 103.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=626716419]
+layout_mode = 2
+
+[node name="MainText" type="RichTextLabel" parent="HBoxContainer" unique_id=1303375760]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Finn Mertens (also known as Finn the Human) is the main protagonist of Adventure Time. He also appeared in two of the spin-off series, Adventure Time: Distant Lands and Adventure Time: Fionna & Cake, and returned as a main protagonist in Adventure Time: Side Quests. He was voiced by Jeremy Shada in most appearances. The character made his debut in the original pilot, where he is named \"Pen\" and voiced by Zack Shada, Jeremy's older brother. Additionally, Jonathan Frakes voices Finn as an adult in two episodes, David Bradley voiced Finn in his old age in the Distant Lands special \"Together Again\", and Sasha Knight now voices him in Adventure Time: Side Quests, due to Finn being depicted as his younger self from the earlier seasons.
+
+Prior to the start of Adventure Time, Finn was adopted as an infant by two anthropomorphic dogs named Joshua and Margaret, who found him in the woods. His best friend and adoptive brother Jake the Dog (John DiMaggio) accompanies him on many of his adventures in Ooo, the fictional world that the series is set in. The mystery surrounding Finn's origins and whether he is the last human left in Ooo is a major part of the character's narrative arc. Later in the series, it is revealed that there are other humans still living in Ooo and that Finn's parents Martin Mertens and Minerva Campbell came from a community of survivors living on a chain of islands.
+
+Finn has received universal praise for his character development and coming-of-age narrative, which saw the character mature from a boy into a wise young man. Adam Muto, former showrunner for Adventure Time, has stated that Finn's progression from an aggressive and reckless boy into a more mature wise person was one of his favorite character arcs to write. A gender-swapped version of Finn called Fionna appeared in the third-season episode \"Fionna and Cake\" and is the main character of the spin-off series Adventure Time: Fionna & Cake. Finn returns in this aforementioned series as an adult adventurer."
+fit_content = true
+scroll_active = false
+
+[node name="TranslatedText" type="RichTextLabel" parent="HBoxContainer" unique_id=1944158544]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 2
+focus_mode = 2
+text = "Finn Mertens (insan Finn olarak da bilinir), Adventure Time'ın ana kahramanıdır. Ayrıca Adventure Time: Distant Lands ve Adventure Time: Fionna & Cake adlı iki yan dizide de yer almış ve Adventure Time: Side Quests'te ana kahraman olarak geri dönmüştür. Çoğu bölümde Jeremy Shada tarafından seslendirilmiştir. Karakter, ilk olarak orijinal pilot bölümde \"Pen\" adıyla ve Jeremy'nin ağabeyi Zack Shada tarafından seslendirilmiştir. Ek olarak, Jonathan Frakes iki bölümde Finn'i yetişkin olarak seslendirmiştir, David Bradley, Distant Lands özel bölümü \"Together Again\"de Finn'i yaşlı olarak seslendirmiştir ve Sasha Knight, Finn'in önceki sezonlardaki genç hali olarak tasvir edilmesi nedeniyle Adventure Time: Side Quests'te onu seslendirmektedir. Adventure Time'ın başlamasından önce Finn, ormanda onu bulan Joshua ve Margaret adlı iki insan biçimli köpek tarafından bebekken evlat edinilmiştir. En iyi arkadaşı ve evlatlık kardeşi Jake (John DiMaggio), dizinin geçtiği kurgusal dünya Ooo'daki birçok macerasında ona eşlik eder. Finn'in kökeni ve Ooo'da kalan son insan olup olmadığı gizemi, karakterin anlatısal gelişiminin önemli bir parçasıdır. Dizinin ilerleyen bölümlerinde, Ooo'da hala yaşayan başka insanlar olduğu ve Finn'in ebeveynleri Martin Mertens ve Minerva Campbell'ın bir ada zincirinde yaşayan hayatta kalanlardan oluşan bir topluluktan geldiği ortaya çıkar. Finn, karakter gelişimi ve olgunlaşma öyküsüyle evrensel övgü almıştır; bu öyküde karakter, bir çocuktan bilge bir genç adama dönüşmüştür. Adventure Time'ın eski yapımcısı Adam Muto, Finn'in agresif ve pervasız bir çocuktan daha olgun ve bilge bir kişiye dönüşümünün, yazmaktan en çok keyif aldığı karakter gelişimlerinden biri olduğunu belirtmiştir. Finn'in cinsiyeti değiştirilmiş bir versiyonu olan Fionna, üçüncü sezonun \"Fionna and Cake\" bölümünde ortaya çıktı ve Adventure Time: Fionna & Cake adlı yan dizinin ana karakteridir. Finn, bu söz konusu dizide yetişkin bir maceracı olarak geri dönüyor."
+fit_content = true
+scroll_active = false
+context_menu_enabled = true
+selection_enabled = true

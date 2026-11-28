@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://c5pyw8v78vv14"]
+
+[ext_resource type="Script" uid="uid://ck5w1g2fbkh4e" path="res://Scripts/main.gd" id="1_bo1nx"]
+[ext_resource type="Script" uid="uid://ccwedrianyt0u" path="res://Scripts/open_button.gd" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://cmj4vgeo4bkpc" path="res://Scripts/add_parallel_text_button.gd" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://bnc3ljqenysh4" path="res://Scenes/text_scene.tscn" id="4_jjvhh"]
+
+[node name="Main" type="Control" unique_id=2105405701]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bo1nx")
+
+[node name="TabContainer" type="TabContainer" parent="." unique_id=153853551]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+current_tab = 1
+
+[node name="Home" type="TabBar" parent="TabContainer" unique_id=110429683]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="TabContainer/Home" unique_id=1437535777]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Home/MarginContainer" unique_id=1866495573]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="OpenButton" type="Button" parent="TabContainer/Home/MarginContainer/HBoxContainer" unique_id=506744579]
+layout_mode = 2
+text = "open file manager"
+script = ExtResource("1_jjgbg")
+
+[node name="AddParallelTextButton" type="Button" parent="TabContainer/Home/MarginContainer/HBoxContainer" unique_id=1885413104]
+layout_mode = 2
+text = "New parallel text"
+script = ExtResource("3_8gbba")
+
+[node name="TextScene" parent="TabContainer" unique_id=702175450 instance=ExtResource("4_jjvhh")]
+layout_mode = 2
+
+[connection signal="pressed" from="TabContainer/Home/MarginContainer/HBoxContainer/OpenButton" to="TabContainer/Home/MarginContainer/HBoxContainer/OpenButton" method="_on_pressed"]
+[connection signal="pressed" from="TabContainer/Home/MarginContainer/HBoxContainer/AddParallelTextButton" to="TabContainer/Home/MarginContainer/HBoxContainer/AddParallelTextButton" method="_on_pressed"]
