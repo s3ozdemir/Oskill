@@ -21,10 +21,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-current_tab = 1
+current_tab = 0
 
 [node name="Home" type="TabBar" parent="TabContainer" unique_id=110429683]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -55,6 +54,7 @@ text = "New parallel text"
 script = ExtResource("3_8gbba")
 
 [node name="TextScene" parent="TabContainer" unique_id=702175450 instance=ExtResource("4_jjvhh")]
+visible = false
 layout_mode = 2
 
 [connection signal="pressed" from="TabContainer/Home/MarginContainer/HBoxContainer/OpenButton" to="TabContainer/Home/MarginContainer/HBoxContainer/OpenButton" method="_on_pressed"]

@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://bnc3ljqenysh4"]
 
-[ext_resource type="Script" uid="uid://dgk6sn8i1k4gr" path="res://Scenes/align_button.gd" id="1_a5ei7"]
+[ext_resource type="Script" uid="uid://dgk6sn8i1k4gr" path="res://Scripts/align_button.gd" id="1_a5ei7"]
+[ext_resource type="Script" uid="uid://cc5o6y5u53naj" path="res://Scripts/save_button.gd" id="2_31b1m"]
+[ext_resource type="Script" uid="uid://cvll84ohoyd86" path="res://Scripts/screen_mod_button.gd" id="2_bkaqg"]
+[ext_resource type="Script" uid="uid://c41xjcejioniw" path="res://Scripts/editable_check_button.gd" id="3_webn4"]
+[ext_resource type="Theme" uid="uid://ciuh45flivtuc" path="res://Resources/Themes/text_edit_themes.tres" id="4_cs1ro"]
 
 [node name="TextScene" type="TabBar" unique_id=702175450]
 anchors_preset = 15
@@ -19,17 +23,49 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="AlignButton" type="Button" parent="VBoxContainer" unique_id=2095207647]
+[node name="Header" type="HBoxContainer" parent="VBoxContainer" unique_id=211297190]
+layout_mode = 2
+
+[node name="AlignButton" type="Button" parent="VBoxContainer/Header" unique_id=2095207647]
 layout_mode = 2
 size_flags_vertical = 0
 text = "align text as first text"
 script = ExtResource("1_a5ei7")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=626716419]
+[node name="SaveButton" type="Button" parent="VBoxContainer/Header" unique_id=680058883]
+layout_mode = 2
+text = "Save"
+script = ExtResource("2_31b1m")
+
+[node name="ScreenModButton" type="OptionButton" parent="VBoxContainer/Header" unique_id=885231596]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Screen Mod"
+selected = 3
+item_count = 4
+popup/item_0/text = "Mod: left"
+popup/item_0/id = 0
+popup/item_1/text = "Mod: right"
+popup/item_1/id = 1
+popup/item_2/text = "Mod: both"
+popup/item_2/id = 2
+popup/item_3/text = "Mod: flex"
+popup/item_3/id = 3
+script = ExtResource("2_bkaqg")
+
+[node name="EditableCheckButton" type="CheckButton" parent="VBoxContainer/Header" unique_id=427496293]
+layout_mode = 2
+button_pressed = true
+text = "Editable"
+script = ExtResource("3_webn4")
+
+[node name="HSplitContainer" type="HSplitContainer" parent="VBoxContainer" unique_id=1241906548]
 layout_mode = 2
 size_flags_vertical = 3
+offset_transform_scale = Vector2(1.76, 1.76)
+theme = ExtResource("4_cs1ro")
 
-[node name="MainText" type="CodeEdit" parent="VBoxContainer/HBoxContainer" unique_id=1299386596]
+[node name="MainText" type="CodeEdit" parent="VBoxContainer/HSplitContainer" unique_id=1299386596]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -42,7 +78,7 @@ placeholder_text = "Main Text"
 wrap_mode = 1
 gutters_draw_line_numbers = true
 
-[node name="TranslatedText" type="CodeEdit" parent="VBoxContainer/HBoxContainer" unique_id=836349879]
+[node name="TranslatedText" type="CodeEdit" parent="VBoxContainer/HSplitContainer" unique_id=836349879]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -70,4 +106,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[connection signal="pressed" from="VBoxContainer/AlignButton" to="VBoxContainer/AlignButton" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/Header/AlignButton" to="VBoxContainer/Header/AlignButton" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/Header/SaveButton" to="VBoxContainer/Header/SaveButton" method="_on_pressed"]
+[connection signal="item_selected" from="VBoxContainer/Header/ScreenModButton" to="VBoxContainer/Header/ScreenModButton" method="_on_item_selected"]
+[connection signal="toggled" from="VBoxContainer/Header/EditableCheckButton" to="VBoxContainer/Header/EditableCheckButton" method="_on_toggled"]

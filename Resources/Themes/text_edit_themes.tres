@@ -1,0 +1,4 @@
+[gd_resource type="Theme" format=3 uid="uid://ciuh45flivtuc"]
+
+[resource]
+CodeEdit/colors/font_readonly_color = Color(1, 1, 1, 1)

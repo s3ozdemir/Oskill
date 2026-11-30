@@ -1,12 +1,16 @@
 extends Button
 class_name AlignButton
 
-@onready var main_text: CodeEdit = $"../HBoxContainer/MainText"
-@onready var translated_text: CodeEdit = $"../HBoxContainer/TranslatedText"
+@onready var main_text: CodeEdit = $"../../HSplitContainer/MainText"
+@onready var translated_text: CodeEdit = $"../../HSplitContainer/TranslatedText"
+
+@onready var screen_mod_button: OptionButton = $"../ScreenModButton"
+
 
 # Called when the node enters the scene tree for the first time.
-#func _ready() -> void:
-	#pass # Replace with function body.
+func _ready() -> void:
+	pass # Replace with function body.
+
 #
 #
 ## Called every frame. 'delta' is the elapsed time since the previous frame.
