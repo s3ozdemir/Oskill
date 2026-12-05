@@ -1,21 +1,26 @@
 extends Button
-class_name OpenButton
-@onready var tab_container: TabContainer = $"../../../.."
 
-const FILE_MANAGER = preload("uid://cijgr2aklgv1n")
+@export var file_dialog: FileDialog 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
+	if file_dialog:
+		file_dialog.file_selected.connect(_on_file_dialog_file_selected)
 
 func _on_pressed() -> void:
-	if Global.exist_file_manager == false:
-		var file_manager_tab = FILE_MANAGER.instantiate()
-		tab_container.add_child(file_manager_tab)
-		Global.exist_file_manager = true
+	file_dialog.popup_file_dialog()
+
+func _on_file_dialog_file_selected(path: String):
+	var data := load_text(path)
+
+func load_text(path: String) -> String:
+	if not FileAccess.file_exists(path):
+		return ""
+	var file := FileAccess.open(path, FileAccess.READ)
+	
+	if file == null:
+		push_error("Dosya okunamadı. Hata: %s" % FileAccess.get_open_error())
+		return ""
+	
+	var content := file.get_as_text()
+	file.close()
+	return content

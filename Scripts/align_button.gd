@@ -1,13 +1,10 @@
 extends Button
 class_name AlignButton
 
-@onready var main_text: CodeEdit = $"../../HSplitContainer/MainText"
-@onready var translated_text: CodeEdit = $"../../HSplitContainer/TranslatedText"
+@export var main_text: MainText 
+@export var translated_text: TranslatedText 
+@export var screen_mod_button: OptionButton 
 
-@onready var screen_mod_button: OptionButton = $"../ScreenModButton"
-
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
 

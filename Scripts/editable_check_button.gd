@@ -24,4 +24,3 @@ func _on_toggled(toggled_on: bool) -> void:
 		main_text.selecting_enabled = false
 		translated_text.editable = false
 		translated_text.selecting_enabled = false
-		

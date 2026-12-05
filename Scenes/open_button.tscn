@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://drw51wdfifw1v"]
+
+[ext_resource type="Script" uid="uid://cg8xjhahyqn2j" path="res://open_button.gd" id="1_56jrb"]
+
+[node name="OpenButton" type="Button" unique_id=585623436]
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("1_56jrb")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

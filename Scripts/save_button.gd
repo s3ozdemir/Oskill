@@ -1,17 +1,15 @@
 extends Button
 class_name SaveButton
 
-@onready var main_text: CodeEdit = $"../../HSplitContainer/MainText"
-@onready var translated_text: CodeEdit = $"../../HSplitContainer/TranslatedText"
+@onready var main_text: CodeEdit = $"../../MainText"
+@onready var translated_text: TranslatedText = $"../../TranslatedText"
 
 #func _ready() -> void:
 	#pass # Replace with function body.
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 #func _process(delta: float) -> void:
 	#pass
-
 
 func _on_pressed() -> void:
 	var dialog := FileDialog.new()
