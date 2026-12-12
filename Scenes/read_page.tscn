@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://dlm55dog8xwru"]
+
+[ext_resource type="Theme" uid="uid://by2qqi6r2qore" path="res://Resources/Themes/text_scene_theme.tres" id="1_2vbdf"]
+[ext_resource type="PackedScene" uid="uid://dtegoh5lajoqn" path="res://Scenes/quit_button.tscn" id="1_d5ihe"]
+[ext_resource type="Script" uid="uid://dgk6sn8i1k4gr" path="res://Scripts/align_button.gd" id="2_5q3cp"]
+[ext_resource type="Script" uid="uid://d1lhn3tkclql8" path="res://Scripts/main_text.gd" id="2_nifx6"]
+[ext_resource type="Script" uid="uid://cnkte74st6827" path="res://Scripts/translated_text.gd" id="3_5q3cp"]
+[ext_resource type="Script" uid="uid://bq30sl01drree" path="res://Scripts/clear_button.gd" id="3_fir3b"]
+[ext_resource type="Script" uid="uid://dp3hbdgsyshft" path="res://Scripts/font_box.gd" id="4_2vbdf"]
+[ext_resource type="Script" uid="uid://dn0hdcq00ulis" path="res://Scripts/line_numbers_check_box.gd" id="5_6mvyv"]
+[ext_resource type="Script" uid="uid://c41xjcejioniw" path="res://Scripts/editable_check_button.gd" id="6_3b57m"]
+[ext_resource type="Theme" uid="uid://ciuh45flivtuc" path="res://Resources/Themes/text_edit_themes.tres" id="8_6mvyv"]
+
+[node name="Read Page" type="MarginContainer" unique_id=1073359171]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("1_2vbdf")
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=537051933]
+layout_mode = 2
+
+[node name="FoldableContainer" type="FoldableContainer" parent="VBoxContainer" unique_id=78286359]
+layout_mode = 2
+title = "Menu"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/FoldableContainer" unique_id=1385666799]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/FoldableContainer/VBoxContainer" unique_id=8430385]
+layout_mode = 2
+
+[node name="AlignButton" type="Button" parent="VBoxContainer/FoldableContainer/VBoxContainer/HBoxContainer" unique_id=2100115508 node_paths=PackedStringArray("main_text", "translated_text")]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "align"
+script = ExtResource("2_5q3cp")
+main_text = NodePath("../../../../PanelContainer/MarginContainer/VBoxContainer/MainText")
+translated_text = NodePath("../../../../PanelContainer/MarginContainer/VBoxContainer/TranslatedText")
+metadata/_custom_type_script = "uid://dgk6sn8i1k4gr"
+
+[node name="ClearButton" type="Button" parent="VBoxContainer/FoldableContainer/VBoxContainer/HBoxContainer" unique_id=28433050 node_paths=PackedStringArray("main_text", "translated_text")]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Clear all texts"
+script = ExtResource("3_fir3b")
+main_text = NodePath("../../../../PanelContainer/MarginContainer/VBoxContainer/MainText")
+translated_text = NodePath("../../../../PanelContainer/MarginContainer/VBoxContainer/TranslatedText")
+
+[node name="QuitButton" parent="VBoxContainer/FoldableContainer/VBoxContainer/HBoxContainer" unique_id=1421296664 instance=ExtResource("1_d5ihe")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/FoldableContainer/VBoxContainer" unique_id=1169974624]
+layout_mode = 2
+
+[node name="FontBox" type="SpinBox" parent="VBoxContainer/FoldableContainer/VBoxContainer/HBoxContainer2" unique_id=1244594756 node_paths=PackedStringArray("ControlNode", "main_text", "translated_text")]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 16.0
+max_value = 30.0
+value = 22.0
+prefix = "fontsize "
+script = ExtResource("4_2vbdf")
+ControlNode = NodePath("../../../../PanelContainer/MarginContainer")
+main_text = NodePath("../../../../PanelContainer/MarginContainer/VBoxContainer/MainText")
+translated_text = NodePath("../../../../PanelContainer/MarginContainer/VBoxContainer/TranslatedText")
+
+[node name="LineNumbersCheckBox" type="CheckBox" parent="VBoxContainer/FoldableContainer/VBoxContainer/HBoxContainer2" unique_id=1108178293 node_paths=PackedStringArray("main_text", "translated_text")]
+layout_mode = 2
+size_flags_horizontal = 3
+button_pressed = true
+text = "Line Numbers"
+script = ExtResource("5_6mvyv")
+main_text = NodePath("../../../../PanelContainer/MarginContainer/VBoxContainer/MainText")
+translated_text = NodePath("../../../../PanelContainer/MarginContainer/VBoxContainer/TranslatedText")
+
+[node name="EditableCheckButton" type="CheckButton" parent="VBoxContainer/FoldableContainer/VBoxContainer/HBoxContainer2" unique_id=528243935 node_paths=PackedStringArray("main_text", "translated_text")]
+layout_mode = 2
+size_flags_horizontal = 3
+button_pressed = true
+text = "Editable"
+script = ExtResource("6_3b57m")
+main_text = NodePath("../../../../PanelContainer/MarginContainer/VBoxContainer/MainText")
+translated_text = NodePath("../../../../PanelContainer/MarginContainer/VBoxContainer/TranslatedText")
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer" unique_id=2031015325]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/PanelContainer" unique_id=341736916]
+layout_mode = 2
+theme = ExtResource("8_6mvyv")
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/PanelContainer/MarginContainer" unique_id=947998390]
+layout_mode = 2
+
+[node name="MainText" type="CodeEdit" parent="VBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=832417039]
+layout_mode = 2
+size_flags_vertical = 3
+text = "default: Jake (full title: Jacob \"Jake\" the Dog, Sr.[2]) is the deuteragonist of Adventure Time. He is a dog/shape-shifter hybrid, referred to by others as a \"magic dog\". He is Finn's constant companion, best friend, and adoptive brother.
+
+Jake has a unique set of abilities called Stretchy Powers that allow him to manipulate the shape and size of his body, coming in handy on innumerable occasions throughout his and Finn's adventures. Jake was 28 years old at his debut in \"magical dog years,\" and ages throughout the series, though he rarely acts mature. It is inferred that magical dogs have a lifespan similar to Humans, as demonstrated by an aged Jake in \"Dungeon Train.\" Then again, how exactly magical dog years correlate to human years remains to be seen, although both Finn and Jake were shown to be babies around the same time, showing that they age slightly faster, however, his age as of \"Joshua and Margaret Investigations\" suggests that it slows down to the rate of human's aging at some point. Jake is currently in a relationship with Lady Rainicorn, and, by \"Jake the Dad\", they are the parents of five Pups.
+Zack Shada was too old for the role when the series was picked up by Cartoon Network, and his younger brother Jeremy, 12 years old at the time, auditioned. According to Jeremy Shada, the showrunners did not at first realize that he was Zack's younger brother. He said that: \"they just thought they got lucky with someone that sounded like the original.\" Shada's voice noticeably cracked and changed during the filming of Adventure Time as he was undergoing puberty. Ward decided that Shada would not be recast when his voice changed. Instead, the character of Finn was gradually aged as Shada's voice naturally deepened, and the themes of the show matured with the character. Older versions of Finn appear in several episodes of the show. Jonathan Frakes voices two alternate adult versions of Finn in the season 5 episodes \"Puhoy\" and \"Dungeon Train\". David Bradley voices an elderly Finn in the Distant Lands episode, \"Together Again\".
+
+Like other Adventure Time characters, Finn is drawn with rubbery \"limp noodle\" limbs and a simple but expressive face. He has several missing teeth, which Ward explained as being due to the character never having been to a dentist. He typically wears a signature white bear hat, a teal shirt, dark blue shorts, black shoes, and a green backpack. Finn's visual design resembles Bueno the Bear, another character created by Ward. Finn and Bueno share some other similarities, including an enjoyment of beatboxing.
+
+Finn was always fun because he started very agro [sic] and that was fun to write for a while, but as he got older it didn't make sense to keep writing him that way. He became a mellower version of himself and more introspective and that was satisfying to follow.
+
+The show depicts Finn dealing with the struggles of adolescence and coming to terms with the complexities of life. Over time, the show's creators decided to further develop Finn's backstory, including his parents and whether he was truly the last human left in Ooo. A major theme of the series is that Finn begins to see the world in more nuanced terms, rather than the naive outlook he demonstrated in earlier seasons. Although many of the show's conflicts were about good versus evil at the start of the series, they become more complex as it progresses. Adventure Time composer Tim Kiefer said that the show had gradually became an exploration of the \"Hero's journey\", through Finn.
+
+In the early seasons of the series, Finn is enthusiastic and readily resorts to violence to settle conflicts. About this aspect of Finn's character, Ward said that he chose to \"add a little wrath\" to add depth to the character. By the end of the series, Finn is much more reserved. Adventure Time showrunner Adam Muto stated that this theme is part of the reason why Finn did not have a sword for much of the finale. Muto said that this story arc made Finn one of the most satisfying characters for him to write on the show."
+wrap_mode = 1
+gutters_draw_line_numbers = true
+script = ExtResource("2_nifx6")
+metadata/_custom_type_script = "uid://d1lhn3tkclql8"
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1368090580]
+layout_mode = 2
+
+[node name="TranslatedText" type="CodeEdit" parent="VBoxContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1312850795]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Jake (tam adı: Jacob \"Jake\" the Dog, Sr. [ 2 ] ), Adventure Time'ın ikinci ana karakteridir . Başkaları tarafından \"sihirli köpek\" olarak adlandırılan bir köpek/şekil değiştirici melezidir. Finn'in sürekli arkadaşı, en iyi dostu ve evlat edinilmiş kardeşidir.
+
+Jake , vücudunun şeklini ve boyutunu değiştirmesine olanak tanıyan Esnek Güçler adı verilen benzersiz yeteneklere sahiptir ve bu yetenekler , kendisinin ve Finn'in maceraları boyunca sayısız durumda işine yarar. Jake, \"Büyülü Köpek Yılları\" bölümünde ilk ortaya çıktığında 28 yaşındaydı ve dizi boyunca yaşlanıyor, ancak nadiren olgun davranıyor. \" Zindan Treni \" bölümünde yaşlı bir Jake'in gösterilmesiyle, büyülü köpeklerin yaşam sürelerinin insanlara benzer olduğu çıkarımı yapılıyor . Bununla birlikte, büyülü köpek yıllarının insan yıllarıyla tam olarak nasıl ilişkili olduğu henüz bilinmiyor, ancak hem Finn hem de Jake'in aynı dönemde bebek oldukları gösterilmişti, bu da biraz daha hızlı yaşlandıklarını gösteriyor; ancak \" Joshua ve Margaret Soruşturmaları \" bölümündeki yaşı, bir noktada insanların yaşlanma hızına yavaşladığını düşündürüyor. Jake şu anda Lady Rainicorn ile bir ilişki içinde ve \" Baba Jake \" bölümünde beş yavru köpeğin ebeveynleri ."
+wrap_mode = 1
+gutters_draw_line_numbers = true
+script = ExtResource("3_5q3cp")
+metadata/_custom_type_script = "uid://cnkte74st6827"
+
+[connection signal="pressed" from="VBoxContainer/FoldableContainer/VBoxContainer/HBoxContainer/ClearButton" to="VBoxContainer/FoldableContainer/VBoxContainer/HBoxContainer/ClearButton" method="_on_pressed"]
+[connection signal="value_changed" from="VBoxContainer/FoldableContainer/VBoxContainer/HBoxContainer2/FontBox" to="VBoxContainer/FoldableContainer/VBoxContainer/HBoxContainer2/FontBox" method="_on_value_changed"]
+[connection signal="toggled" from="VBoxContainer/FoldableContainer/VBoxContainer/HBoxContainer2/LineNumbersCheckBox" to="VBoxContainer/FoldableContainer/VBoxContainer/HBoxContainer2/LineNumbersCheckBox" method="_on_toggled"]
+[connection signal="toggled" from="VBoxContainer/FoldableContainer/VBoxContainer/HBoxContainer2/EditableCheckButton" to="VBoxContainer/FoldableContainer/VBoxContainer/HBoxContainer2/EditableCheckButton" method="_on_toggled"]

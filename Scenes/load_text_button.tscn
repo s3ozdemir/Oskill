@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cp3rsfcrn7nu0"]
+
+[ext_resource type="Script" uid="uid://ckhcj0qatv60s" path="res://Scripts/load_text_button.gd" id="1_00g28"]
+
+[node name="LoadTextButton" type="Button" unique_id=985037080 node_paths=PackedStringArray("file_dialog")]
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("1_00g28")
+file_dialog = NodePath("FileDialog")
+
+[node name="FileDialog" type="FileDialog" parent="." unique_id=1656287301]
+oversampling_override = 1.0
+title = "Open a File or Directory"
+position = Vector2i(0, 36)
+file_mode = 3
+access = 2
+filters = PackedStringArray("*.txt")
+show_hidden_files = true
+use_native_dialog = true

@@ -1,0 +1,19 @@
+[gd_resource type="Theme" format=3 uid="uid://by2qqi6r2qore"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xn4ct"]
+bg_color = Color(0.12156863, 0.13725491, 0.15686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e4w81"]
+bg_color = Color(0.12156863, 0.13725491, 0.15686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_akp5g"]
+bg_color = Color(0.12156863, 0.13725491, 0.15686275, 1)
+
+[resource]
+default_font_size = 30
+Button/styles/normal = SubResource("StyleBoxFlat_xn4ct")
+CheckBox/styles/normal = SubResource("StyleBoxFlat_e4w81")
+CheckBox/styles/normal_mirrored = SubResource("StyleBoxFlat_akp5g")
+CodeEdit/colors/completion_background_color = Color(0.16862746, 0.16078432, 0.2, 1)
+SpinBox/colors/down_icon_modulate = Color(0.16862746, 0.16078432, 0.2, 1)
+SpinBox/colors/up_icon_modulate = Color(0.16862746, 0.16078432, 0.2, 1)

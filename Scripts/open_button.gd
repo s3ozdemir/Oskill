@@ -1,6 +1,9 @@
 extends Button
+class_name OpenJsonButton
 
 @export var file_dialog: FileDialog 
+@export var tab_manager: TabManager
+const TEXT_SCENE = preload("uid://bnc3ljqenysh4")
 
 func _ready() -> void:
 	if file_dialog:
@@ -10,17 +13,7 @@ func _on_pressed() -> void:
 	file_dialog.popup_file_dialog()
 
 func _on_file_dialog_file_selected(path: String):
-	var data := load_text(path)
-
-func load_text(path: String) -> String:
-	if not FileAccess.file_exists(path):
-		return ""
-	var file := FileAccess.open(path, FileAccess.READ)
+	var data = Global.load_json(path)
+	tab_manager.add_tab(TEXT_SCENE, StaticVariables.text_editor_name)
+	Global.data_loaded.emit(data)
 	
-	if file == null:
-		push_error("Dosya okunamadı. Hata: %s" % FileAccess.get_open_error())
-		return ""
-	
-	var content := file.get_as_text()
-	file.close()
-	return content

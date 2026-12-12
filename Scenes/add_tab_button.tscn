@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://crr40crdsmgfu"]
 
-[ext_resource type="Script" uid="uid://nkbja7cs30gy" path="res://add_tab_button.gd" id="1_e0adf"]
+[ext_resource type="Script" uid="uid://nkbja7cs30gy" path="res://Scripts/add_tab_button.gd" id="1_e0adf"]
 
 [node name="AddTabButton" type="Button" unique_id=1850554804]
 offset_right = 8.0

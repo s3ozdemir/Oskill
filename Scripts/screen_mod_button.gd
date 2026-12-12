@@ -2,8 +2,8 @@ extends OptionButton
 class_name ScreenModButton
 
 @onready var h_split_container: HSplitContainer = $"../../HSplitContainer"
-@onready var main_text: CodeEdit = $"../../HSplitContainer/MainText"
-@onready var translated_text: TranslatedText = $"../../HSplitContainer/TranslatedText"
+@export var main_text: CodeEdit
+@export var translated_text: TranslatedTextEditor
 
 func _ready() -> void:
 	match selected:

@@ -1,5 +1,5 @@
 extends CodeEdit
-class_name MainText
+class_name MainTextEditor
 
 @export var touch_scroll_speed: float = 0.05
 var translate_menu_id = MENU_MAX + 1

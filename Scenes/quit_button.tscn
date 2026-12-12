@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dtegoh5lajoqn"]
+
+[ext_resource type="Script" uid="uid://b4bx1uuinyn2m" path="res://Scripts/quit_button.gd" id="1_f2m5b"]
+
+[node name="QuitButton" type="Button" unique_id=1421296664]
+text = "Quit"
+script = ExtResource("1_f2m5b")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

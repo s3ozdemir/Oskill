@@ -1,0 +1,181 @@
+[gd_scene format=3 uid="uid://bnc3ljqenysh4"]
+
+[ext_resource type="Theme" uid="uid://by2qqi6r2qore" path="res://Resources/Themes/text_scene_theme.tres" id="1_7dsr5"]
+[ext_resource type="Script" uid="uid://cbxygnyjh0xqi" path="res://Scripts/text_editor.gd" id="2_8a2gp"]
+[ext_resource type="Script" uid="uid://vfhtqps4uh8h" path="res://Scripts/menu_button.gd" id="3_schfq"]
+[ext_resource type="Script" uid="uid://cvll84ohoyd86" path="res://Scripts/screen_mod_button.gd" id="4_4eouv"]
+[ext_resource type="Theme" uid="uid://ciuh45flivtuc" path="res://Resources/Themes/text_edit_themes.tres" id="5_vki2c"]
+[ext_resource type="Script" uid="uid://dgk6sn8i1k4gr" path="res://Scripts/align_button.gd" id="6_aw02b"]
+[ext_resource type="Script" uid="uid://cc5o6y5u53naj" path="res://Scripts/save_button.gd" id="7_d1wqw"]
+[ext_resource type="Script" uid="uid://bq30sl01drree" path="res://Scripts/clear_button.gd" id="8_68wwr"]
+[ext_resource type="Script" uid="uid://dp3hbdgsyshft" path="res://Scripts/font_box.gd" id="9_a42ki"]
+[ext_resource type="Script" uid="uid://dn0hdcq00ulis" path="res://Scripts/line_numbers_check_box.gd" id="10_sxp13"]
+[ext_resource type="Script" uid="uid://c41xjcejioniw" path="res://Scripts/editable_check_button.gd" id="11_ddech"]
+[ext_resource type="Script" uid="uid://d1lhn3tkclql8" path="res://Scripts/main_text.gd" id="13_2gbey"]
+[ext_resource type="PackedScene" uid="uid://cp3rsfcrn7nu0" path="res://Scenes/load_text_button.tscn" id="13_8a2gp"]
+[ext_resource type="Script" uid="uid://cnkte74st6827" path="res://Scripts/translated_text.gd" id="14_172i4"]
+
+[node name="TextEditor" type="MarginContainer" unique_id=751944257 node_paths=PackedStringArray("main_text", "translated_text")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_7dsr5")
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+script = ExtResource("2_8a2gp")
+main_text = NodePath("VBoxContainer/HSplitContainer/MainText")
+translated_text = NodePath("VBoxContainer/HSplitContainer/TranslatedText")
+metadata/_tab_index = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1549216732]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="VBoxContainer" unique_id=211297190]
+layout_mode = 2
+
+[node name="HamburgerMenuButton" type="Button" parent="VBoxContainer/Header" unique_id=794861402 node_paths=PackedStringArray("drawer")]
+custom_minimum_size = Vector2(100, 60)
+layout_mode = 2
+text = "Menu"
+script = ExtResource("3_schfq")
+drawer = NodePath("../../HSplitContainer/Drawer")
+
+[node name="ScreenModButton" type="OptionButton" parent="VBoxContainer/Header" unique_id=885231596 node_paths=PackedStringArray("main_text", "translated_text")]
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Screen Mod"
+selected = 2
+item_count = 4
+popup/item_0/text = "Mod: left"
+popup/item_0/id = 0
+popup/item_1/text = "Mod: right"
+popup/item_1/id = 1
+popup/item_2/text = "Mod: both"
+popup/item_2/id = 2
+popup/item_3/text = "Mod: flex"
+popup/item_3/id = 3
+script = ExtResource("4_4eouv")
+main_text = NodePath("../../HSplitContainer/MainText")
+translated_text = NodePath("../../HSplitContainer/TranslatedText")
+
+[node name="HSplitContainer" type="HSplitContainer" parent="VBoxContainer" unique_id=1310851805]
+layout_mode = 2
+size_flags_vertical = 3
+offset_transform_scale = Vector2(1.76, 1.76)
+theme = ExtResource("5_vki2c")
+split_offsets = PackedInt32Array(286, -182)
+split_offset = 286
+
+[node name="Drawer" type="PanelContainer" parent="VBoxContainer/HSplitContainer" unique_id=1769188575]
+self_modulate = Color(0.12156863, 0.13725491, 0.15686275, 1)
+layout_mode = 2
+
+[node name="DrawerContainer" type="VBoxContainer" parent="VBoxContainer/HSplitContainer/Drawer" unique_id=1047644061]
+layout_mode = 2
+theme_type_variation = &"sfs"
+
+[node name="AlignButton" type="Button" parent="VBoxContainer/HSplitContainer/Drawer/DrawerContainer" unique_id=2095207647 node_paths=PackedStringArray("main_text", "translated_text")]
+layout_mode = 2
+text = "align text as first text"
+script = ExtResource("6_aw02b")
+main_text = NodePath("../../../MainText")
+translated_text = NodePath("../../../TranslatedText")
+
+[node name="SaveButton" type="Button" parent="VBoxContainer/HSplitContainer/Drawer/DrawerContainer" unique_id=79653522 node_paths=PackedStringArray("main_text", "translated_text")]
+layout_mode = 2
+text = "Save"
+script = ExtResource("7_d1wqw")
+main_text = NodePath("../../../MainText")
+translated_text = NodePath("../../../TranslatedText")
+
+[node name="ClearButton" type="Button" parent="VBoxContainer/HSplitContainer/Drawer/DrawerContainer" unique_id=1440705354 node_paths=PackedStringArray("main_text", "translated_text")]
+layout_mode = 2
+text = "Clear all texts"
+script = ExtResource("8_68wwr")
+main_text = NodePath("../../../MainText")
+translated_text = NodePath("../../../TranslatedText")
+
+[node name="FontBox" type="SpinBox" parent="VBoxContainer/HSplitContainer/Drawer/DrawerContainer" unique_id=860574988 node_paths=PackedStringArray("ControlNode", "main_text", "translated_text")]
+layout_mode = 2
+min_value = 20.0
+max_value = 40.0
+value = 30.0
+prefix = "fontsize "
+script = ExtResource("9_a42ki")
+ControlNode = NodePath("../../../../..")
+main_text = NodePath("../../../MainText")
+translated_text = NodePath("../../../TranslatedText")
+
+[node name="LineNumbersCheckBox" type="CheckBox" parent="VBoxContainer/HSplitContainer/Drawer/DrawerContainer" unique_id=811072224 node_paths=PackedStringArray("main_text", "translated_text")]
+layout_mode = 2
+button_pressed = true
+text = "Line Numbers"
+script = ExtResource("10_sxp13")
+main_text = NodePath("../../../MainText")
+translated_text = NodePath("../../../TranslatedText")
+
+[node name="EditableCheckButton" type="CheckButton" parent="VBoxContainer/HSplitContainer/Drawer/DrawerContainer" unique_id=1855778126 node_paths=PackedStringArray("main_text", "translated_text")]
+layout_mode = 2
+button_pressed = true
+text = "Editable"
+script = ExtResource("11_ddech")
+main_text = NodePath("../../../MainText")
+translated_text = NodePath("../../../TranslatedText")
+
+[node name="LoadTextButton" parent="VBoxContainer/HSplitContainer/Drawer/DrawerContainer" unique_id=985037080 node_paths=PackedStringArray("code_edit") instance=ExtResource("13_8a2gp")]
+layout_mode = 2
+text = "Load main text"
+code_edit = NodePath("../../../MainText")
+
+[node name="LoadTextButton2" parent="VBoxContainer/HSplitContainer/Drawer/DrawerContainer" unique_id=367379918 node_paths=PackedStringArray("code_edit") instance=ExtResource("13_8a2gp")]
+layout_mode = 2
+text = "Load translated text"
+code_edit = NodePath("../../../TranslatedText")
+
+[node name="MainText" type="CodeEdit" parent="VBoxContainer/HSplitContainer" unique_id=2014148778]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "default: Jake (full title: Jacob \"Jake\" the Dog, Sr.[2]) is the deuteragonist of Adventure Time. He is a dog/shape-shifter hybrid, referred to by others as a \"magic dog\". He is Finn's constant companion, best friend, and adoptive brother.
+
+Jake has a unique set of abilities called Stretchy Powers that allow him to manipulate the shape and size of his body, coming in handy on innumerable occasions throughout his and Finn's adventures. Jake was 28 years old at his debut in \"magical dog years,\" and ages throughout the series, though he rarely acts mature. It is inferred that magical dogs have a lifespan similar to Humans, as demonstrated by an aged Jake in \"Dungeon Train.\" Then again, how exactly magical dog years correlate to human years remains to be seen, although both Finn and Jake were shown to be babies around the same time, showing that they age slightly faster, however, his age as of \"Joshua and Margaret Investigations\" suggests that it slows down to the rate of human's aging at some point. Jake is currently in a relationship with Lady Rainicorn, and, by \"Jake the Dad\", they are the parents of five Pups.
+Zack Shada was too old for the role when the series was picked up by Cartoon Network, and his younger brother Jeremy, 12 years old at the time, auditioned. According to Jeremy Shada, the showrunners did not at first realize that he was Zack's younger brother. He said that: \"they just thought they got lucky with someone that sounded like the original.\" Shada's voice noticeably cracked and changed during the filming of Adventure Time as he was undergoing puberty. Ward decided that Shada would not be recast when his voice changed. Instead, the character of Finn was gradually aged as Shada's voice naturally deepened, and the themes of the show matured with the character. Older versions of Finn appear in several episodes of the show. Jonathan Frakes voices two alternate adult versions of Finn in the season 5 episodes \"Puhoy\" and \"Dungeon Train\". David Bradley voices an elderly Finn in the Distant Lands episode, \"Together Again\".
+
+Like other Adventure Time characters, Finn is drawn with rubbery \"limp noodle\" limbs and a simple but expressive face. He has several missing teeth, which Ward explained as being due to the character never having been to a dentist. He typically wears a signature white bear hat, a teal shirt, dark blue shorts, black shoes, and a green backpack. Finn's visual design resembles Bueno the Bear, another character created by Ward. Finn and Bueno share some other similarities, including an enjoyment of beatboxing.
+
+Finn was always fun because he started very agro [sic] and that was fun to write for a while, but as he got older it didn't make sense to keep writing him that way. He became a mellower version of himself and more introspective and that was satisfying to follow.
+
+The show depicts Finn dealing with the struggles of adolescence and coming to terms with the complexities of life. Over time, the show's creators decided to further develop Finn's backstory, including his parents and whether he was truly the last human left in Ooo. A major theme of the series is that Finn begins to see the world in more nuanced terms, rather than the naive outlook he demonstrated in earlier seasons. Although many of the show's conflicts were about good versus evil at the start of the series, they become more complex as it progresses. Adventure Time composer Tim Kiefer said that the show had gradually became an exploration of the \"Hero's journey\", through Finn.
+
+In the early seasons of the series, Finn is enthusiastic and readily resorts to violence to settle conflicts. About this aspect of Finn's character, Ward said that he chose to \"add a little wrath\" to add depth to the character. By the end of the series, Finn is much more reserved. Adventure Time showrunner Adam Muto stated that this theme is part of the reason why Finn did not have a sword for much of the finale. Muto said that this story arc made Finn one of the most satisfying characters for him to write on the show."
+wrap_mode = 1
+scroll_smooth = true
+gutters_draw_line_numbers = true
+script = ExtResource("13_2gbey")
+
+[node name="TranslatedText" type="CodeEdit" parent="VBoxContainer/HSplitContainer" unique_id=703806277]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "Jake (tam adı: Jacob \"Jake\" the Dog, Sr. [ 2 ] ), Adventure Time'ın ikinci ana karakteridir . Başkaları tarafından \"sihirli köpek\" olarak adlandırılan bir köpek/şekil değiştirici melezidir. Finn'in sürekli arkadaşı, en iyi dostu ve evlat edinilmiş kardeşidir.
+
+Jake , vücudunun şeklini ve boyutunu değiştirmesine olanak tanıyan Esnek Güçler adı verilen benzersiz yeteneklere sahiptir ve bu yetenekler , kendisinin ve Finn'in maceraları boyunca sayısız durumda işine yarar. Jake, \"Büyülü Köpek Yılları\" bölümünde ilk ortaya çıktığında 28 yaşındaydı ve dizi boyunca yaşlanıyor, ancak nadiren olgun davranıyor. \" Zindan Treni \" bölümünde yaşlı bir Jake'in gösterilmesiyle, büyülü köpeklerin yaşam sürelerinin insanlara benzer olduğu çıkarımı yapılıyor . Bununla birlikte, büyülü köpek yıllarının insan yıllarıyla tam olarak nasıl ilişkili olduğu henüz bilinmiyor, ancak hem Finn hem de Jake'in aynı dönemde bebek oldukları gösterilmişti, bu da biraz daha hızlı yaşlandıklarını gösteriyor; ancak \" Joshua ve Margaret Soruşturmaları \" bölümündeki yaşı, bir noktada insanların yaşlanma hızına yavaşladığını düşündürüyor. Jake şu anda Lady Rainicorn ile bir ilişki içinde ve \" Baba Jake \" bölümünde beş yavru köpeğin ebeveynleri .
+
+"
+wrap_mode = 1
+scroll_smooth = true
+gutters_draw_line_numbers = true
+script = ExtResource("14_172i4")
+
+[connection signal="pressed" from="VBoxContainer/Header/HamburgerMenuButton" to="VBoxContainer/Header/HamburgerMenuButton" method="_on_pressed"]
+[connection signal="item_selected" from="VBoxContainer/Header/ScreenModButton" to="VBoxContainer/Header/ScreenModButton" method="_on_item_selected"]
+[connection signal="pressed" from="VBoxContainer/HSplitContainer/Drawer/DrawerContainer/AlignButton" to="VBoxContainer/HSplitContainer/Drawer/DrawerContainer/AlignButton" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/HSplitContainer/Drawer/DrawerContainer/SaveButton" to="VBoxContainer/HSplitContainer/Drawer/DrawerContainer/SaveButton" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/HSplitContainer/Drawer/DrawerContainer/ClearButton" to="VBoxContainer/HSplitContainer/Drawer/DrawerContainer/ClearButton" method="_on_pressed"]
+[connection signal="value_changed" from="VBoxContainer/HSplitContainer/Drawer/DrawerContainer/FontBox" to="VBoxContainer/HSplitContainer/Drawer/DrawerContainer/FontBox" method="_on_value_changed"]
+[connection signal="toggled" from="VBoxContainer/HSplitContainer/Drawer/DrawerContainer/LineNumbersCheckBox" to="VBoxContainer/HSplitContainer/Drawer/DrawerContainer/LineNumbersCheckBox" method="_on_toggled"]
+[connection signal="toggled" from="VBoxContainer/HSplitContainer/Drawer/DrawerContainer/EditableCheckButton" to="VBoxContainer/HSplitContainer/Drawer/DrawerContainer/EditableCheckButton" method="_on_toggled"]

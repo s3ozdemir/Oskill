@@ -1,5 +1,5 @@
 extends CodeEdit
-class_name TranslatedText
+class_name TranslatedTextEditor
 
 @export var touch_scroll_speed: float = 0.05
 
@@ -11,3 +11,4 @@ func _gui_input(event: InputEvent) -> void:
 	if event is InputEventScreenDrag:
 		scroll_vertical -= event.relative.y * touch_scroll_speed
 		accept_event()
+		move_to_front()

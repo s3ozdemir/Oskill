@@ -1,8 +1,8 @@
 extends CheckButton
 class_name EditableCheckButton
 
-@onready var main_text: CodeEdit = $"../../HSplitContainer/MainText"
-@onready var translated_text: CodeEdit = $"../../HSplitContainer/TranslatedText"
+@export var main_text: MainTextEditor
+@export var translated_text: TranslatedTextEditor
 
 #func _ready() -> void:
 	#pass # Replace with function body.
