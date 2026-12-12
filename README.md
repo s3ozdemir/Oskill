@@ -6,7 +6,7 @@ A parallel reading app built with Godot that shows **the original text and its t
 
 ## Features
 
-- English text (`eng_text`) and Turkish translation (`turkish_text`) are shown side by side in two separate panels
+- Main text (`main_text`) and translated text translation (`translated_text`) are shown side by side in two separate panels
 - Text areas are read-only, so you can't edit the text by accident
 - Translation is not built into the app. The two texts are supplied separately, so you can use any translation tool you like (e.g. Google Translate)
 - Theme support (`Resources/Themes`)
